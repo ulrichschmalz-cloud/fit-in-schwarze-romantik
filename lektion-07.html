@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lektion 7: Erzählweise, Schuld und Fantastik bei Kleist – Fit in … Schwarze Romantik</title><style>
+:root{--night:#1F2A44;--blood:#8B1E2D;--gold:#B08D57;--paper:#F7F3EA;--ok:#2E7D32;--bad:#B3261E}
+*{box-sizing:border-box}body{margin:0;font-family:'Fira Sans','Segoe UI',Roboto,Arial,sans-serif;background:var(--paper);color:#1b1b1b;line-height:1.5}
+header{background:var(--night);color:#fff;padding:1.4rem 1rem}header .w{max-width:760px;margin:auto}
+header small{color:var(--gold);letter-spacing:.08em;font-weight:600}h1{margin:.3rem 0 0;font-size:1.5rem}
+main{max-width:760px;margin:auto;padding:1rem}section{background:#fff;border-radius:10px;padding:1rem 1.1rem;margin:1rem 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:1.1rem;color:var(--blood);margin:.2rem 0 .8rem}.q{margin:0 0 1.1rem}.q p{font-weight:600;margin:.2rem 0 .4rem}
+label{display:block;padding:.45rem .6rem;border:1px solid #d6d9e0;border-radius:7px;margin:.25rem 0;cursor:pointer}
+label:hover{background:#f2f3f6}input[type=radio]{margin-right:.5rem}
+.fb{font-size:.92rem;margin-top:.3rem;display:none}.fb.ok{color:var(--ok);display:block}.fb.bad{color:var(--bad);display:block}
+select,input[type=text]{font:inherit;padding:.3rem .4rem;border:1px solid #b9bfcc;border-radius:6px;max-width:100%}
+input[type=text]{width:9.5rem}.row{display:flex;gap:.6rem;align-items:center;margin:.35rem 0;flex-wrap:wrap}.row span{flex:1 1 220px}
+button{font:inherit;background:var(--blood);color:#fff;border:0;border-radius:7px;padding:.55rem 1rem;cursor:pointer;margin-top:.4rem}
+button.sec{background:var(--night)}.score{font-weight:700;margin-left:.6rem}
+.right{border-color:var(--ok)!important;background:#eaf5ea}.wrong{border-color:var(--bad)!important;background:#fbeceb}
+footer{max-width:760px;margin:1rem auto 2rem;padding:0 1rem;font-size:.82rem;color:#5A6070}a{color:var(--blood)}
+</style></head><body>
+<header><div class="w"><small>FIT IN … SCHWARZE ROMANTIK · LEKTION 7</small><h1>Erzählweise, Schuld und Fantastik bei Kleist</h1></div></header>
+<main>
+<section><h2>A  Multiple Choice</h2><div id="mc"></div></section>
+<section><h2>B  Ordne zu</h2><div id="match"></div></section>
+<section><h2>C  Lückentext</h2><p id="cloze"></p><p style="font-size:.85rem;color:#5A6070"></p></section>
+<section><button onclick="check()">Antworten prüfen</button> <button class="sec" onclick="solve()">Lösung zeigen</button><span class="score" id="score" aria-live="polite"></span></section>
+</main><footer><a href="lektion-06.html">← Lektion 6</a> · <a href="index.html">Übersicht</a> · <a href="lektion-08.html">Lektion 8 →</a><br>© Ulrich Schmalz · Lehrgang „Fit in … Schwarze Romantik“ · Kursstufe Baden-Württemberg</footer>
+<script>
+const D={"mc": [["Wo erschien „Das Bettelweib von Locarno“ zuerst?", ["In den Berliner Abendblättern 1810", "In den Nachtstücken 1816", "Im Athenaeum 1798", "In Imago 1919"], 0, "10. Blatt, 11. Oktober 1810."], ["Was befiehlt der Marchese dem Bettelweib?", ["Das Schloss zu verlassen", "Aufzustehen und sich hinter den Ofen zu legen", "Zu arbeiten", "Zu beten"], 1, "Sie stürzt und stirbt hinter dem Ofen."], ["Wie erzählt Kleist den Spuk?", ["Ironisch und witzig", "Sachlich, in langen, verschachtelten Sätzen", "In Versen", "In Briefen"], 1, "Der nüchterne Ton steigert das Unheimliche."], ["Welcher Zeuge bestätigt zuletzt den Spuk?", ["Ein Priester", "Der Hund", "Der Ritter", "Die Polizei"], 1, "Der Hund als „unbestechlicher“ Zeuge."], ["Wie endet die Erzählung?", ["Mit Versöhnung", "Der Marchese steckt das Schloss in Brand und stirbt.", "Mit einem Verkauf", "Mit einer Hochzeit"], 1, "Seine Gebeine liegen im Winkel des Zimmers."]], "match": ["Ordne zu", [["Vergehen", "Bettelweib aufstehen heißen"], ["Folge", "Spuk im Zimmer"], ["Zeugenkette", "Ritter, Diener, Marquise, Hund"], ["Ende", "Brand und Tod des Marchese"]]], "cloze": ["Lückentext", "Kleist verweigert jede {Erklärung} des Spuks. Hoffmann dagegen hält das {Zögern} zwischen Wahn und Dämon offen.", ""]};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+ const mc=document.getElementById('mc');
+ D.mc.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML='<p>'+(i+1)+'. '+q[0]+'</p>';
+  q[1].forEach((o,k)=>{const l=document.createElement('label');l.innerHTML='<input type=radio name=q'+i+' value='+k+'>'+o;d.appendChild(l)});
+  const f=document.createElement('div');f.className='fb';f.id='fb'+i;d.appendChild(f);mc.appendChild(d)});
+ const m=document.getElementById('match');const rights=shuffle(D.match[1].map(p=>p[1]));
+ D.match[1].forEach((p,i)=>{const r=document.createElement('div');r.className='row';
+  r.innerHTML='<span>'+p[0]+'</span><select id=m'+i+'><option value="">– wählen –</option>'+rights.map(x=>'<option>'+x+'</option>').join('')+'</select>';m.appendChild(r)});
+ const c=document.getElementById('cloze');let n=0;
+ c.innerHTML=D.cloze[1].replace(/\{([^}]+)\}/g,(_,s)=>'<input type=text id=c'+(n++)+' data-a="'+s+'" autocomplete=off>');
+}
+function norm(s){return s.trim().toLowerCase().replace(/[„“"]/g,'')}
+function check(){let ok=0,all=0;
+ D.mc.forEach((q,i)=>{all++;const s=document.querySelector('input[name=q'+i+']:checked');const f=document.getElementById('fb'+i);
+  document.querySelectorAll('input[name=q'+i+']').forEach(x=>x.parentElement.classList.remove('right','wrong'));
+  if(!s){f.className='fb bad';f.textContent='Noch keine Antwort gewählt.';return}
+  if(+s.value===q[2]){ok++;s.parentElement.classList.add('right');f.className='fb ok';f.textContent='Richtig. '+q[3]}
+  else{s.parentElement.classList.add('wrong');f.className='fb bad';f.textContent='Noch nicht. Tipp: '+q[3]}});
+ D.match[1].forEach((p,i)=>{all++;const s=document.getElementById('m'+i);s.classList.remove('right','wrong');
+  if(s.value===p[1]){ok++;s.classList.add('right')}else s.classList.add('wrong')});
+ document.querySelectorAll('#cloze input').forEach(x=>{all++;x.classList.remove('right','wrong');
+  const a=x.dataset.a.split('|').map(norm);if(a.includes(norm(x.value))){ok++;x.classList.add('right')}else x.classList.add('wrong')});
+ document.getElementById('score').textContent=ok+' von '+all+' richtig';}
+function solve(){D.mc.forEach((q,i)=>{document.querySelectorAll('input[name=q'+i+']')[q[2]].checked=true});
+ D.match[1].forEach((p,i)=>document.getElementById('m'+i).value=p[1]);
+ document.querySelectorAll('#cloze input').forEach(x=>x.value=x.dataset.a.split('|')[0]);check()}
+build();
+</script></body></html>
